@@ -92,4 +92,4 @@ function getBookContent(bookId, chapterIndex) {
     return BOOK_CONTENT[bookId + ':' + chapterIndex] || BOOK_CONTENT['1:0'];
 }
 
-module.exports = { MAG_CHAPTERS, BOOK_CHAPTERS, getMagContent, getBookContent };
+module.exports = { MAG_CHAPTERS, BOOK_CHAPTERS, MAG_CONTENT, BOOK_CONTENT, getMagContent, getBookContent };
