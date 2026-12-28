@@ -1,0 +1,46 @@
+<view class="page">
+    <view class="videos-intro">
+        <view class="videos-title">航空影像</view>
+        <view class="videos-sub">纪录片 · 科普短片 · 工业旅游</view>
+    </view>
+
+    <scroll-view scroll-x class="cat-scroll" enhanced show-scrollbar="{{false}}" wx:if="{{categories.length > 1}}">
+        <view class="cat-row">
+            <view class="cat-chip {{activeCategory === 'all' ? 'active' : ''}}" data-category="all" bindtap="switchCategory">全部</view>
+            <view class="cat-chip {{activeCategory === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" data-category="{{item}}" bindtap="switchCategory">{{item}}</view>
+        </view>
+    </scroll-view>
+
+    <view wx:if="{{loading}}" class="state-box">正在加载影像…</view>
+    <view wx:elif="{{error}}" class="state-box">
+        <view>{{error}}</view>
+        <view class="retry-btn" bindtap="loadList">重新加载</view>
+    </view>
+
+    <view wx:else class="video-list">
+        <block wx:for="{{videos}}" wx:key="id">
+            <view class="video-item card" wx:if="{{activeCategory === 'all' || item.category === activeCategory}}" bindtap="goVideo" data-id="{{item.id}}">
+                <view class="video-thumb">
+                    <image wx:if="{{item.poster_url}}" class="video-poster" src="{{item.poster_url}}" mode="aspectFill" lazy-load />
+                    <view class="video-scene" wx:else>
+                        <view class="moon"></view>
+                        <view class="mountain m1"></view>
+                        <view class="mountain m2"></view>
+                    </view>
+                    <view class="video-play">▶</view>
+                    <view class="video-duration">{{item.duration}}</view>
+                </view>
+                <view class="video-info">
+                    <view class="video-title">{{item.title}}<text wx:if="{{item.episode_label}}"> · {{item.episode_label}}</text></view>
+                    <view class="video-summary">{{item.summary}}</view>
+                    <view class="video-meta">
+                        <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                        <text class="video-category">{{item.category}}</text>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+
+    <view class="videos-footer">影像内容持续更新中</view>
+</view>

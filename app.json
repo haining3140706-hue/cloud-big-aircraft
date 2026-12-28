@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/press/press",
+    "pages/books/books",
+    "pages/videos/videos",
+    "pages/profile/profile",
+    "pages/ai-chat/ai-chat",
+    "pages/magazine-detail/magazine-detail",
+    "pages/book-detail/book-detail",
+    "pages/video-detail/video-detail",
+    "pages/search/search",
+    "pages/reader/reader"
+  ],
+  "window": {
+    "navigationBarTitleText": "云上大飞机",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F9FC",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#888780",
+    "selectedColor": "#185FA5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/press/press", "text": "数字报刊" },
+      { "pagePath": "pages/books/books", "text": "科普图书" },
+      { "pagePath": "pages/videos/videos", "text": "航空影像" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

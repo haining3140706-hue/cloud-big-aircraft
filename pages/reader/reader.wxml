@@ -1,0 +1,55 @@
+<view class="page">
+    <view wx:if="{{loading}}" class="state-box">正在加载…</view>
+    <view wx:elif="{{error}}" class="state-box">
+        <view>{{error}}</view>
+        <view class="retry-btn" bindtap="loadItem">重新加载</view>
+    </view>
+
+    <block wx:elif="{{item}}">
+        <!-- 阅读头部 -->
+        <view class="reader-head">
+            <view class="reader-parent">{{type === 'book' ? item.title : item.issue_no}}</view>
+            <view class="reader-title">{{chapterNo}} {{chapterTitle}}</view>
+            <view class="reader-meta">
+                <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                <text class="reader-free-tag" wx:if="{{!previewOnly && item.access === 'trial'}}">本章试读</text>
+            </view>
+        </view>
+
+        <!-- 完整正文 -->
+        <view class="reader-body" wx:if="{{!previewOnly}}">
+            <view class="para" wx:for="{{paragraphs}}" wx:key="index">{{item}}</view>
+        </view>
+
+        <!-- 试读正文 + 拦阻 -->
+        <block wx:else>
+            <view class="reader-body">
+                <view class="para" wx:for="{{previewParas}}" wx:key="index">{{item}}</view>
+            </view>
+            <view class="trial-mask"></view>
+            <view class="trial-panel card">
+                <view class="trial-title">试读到此为止</view>
+                <view class="trial-sub">解锁后可阅读本章及全部内容</view>
+                <view class="trial-actions">
+                    <view class="trial-btn primary" bindtap="openPaywall">解锁全文</view>
+                </view>
+                <view class="trial-note">{{item.priceText ? '单买 ' + item.priceText + ' · ' : ''}}会员免费畅读</view>
+            </view>
+        </block>
+
+        <!-- 章节导航 -->
+        <view class="chapter-nav">
+            <view class="nav-btn {{hasPrev ? '' : 'disabled'}}" data-delta="-1" bindtap="goChapter">‹ 上一章</view>
+            <view class="nav-btn {{hasNext ? '' : 'disabled'}}" data-delta="1" bindtap="goChapter">下一章 ›</view>
+        </view>
+
+        <paywall
+            visible="{{paywallVisible}}"
+            title="解锁完整内容"
+            target-label="{{type === 'book' ? '《' + item.title + '》' : item.issue_no}}"
+            price-text="{{item.priceText || '¥6.00'}}"
+            bind:close="closePaywall"
+            bind:unlocked="onUnlocked"
+        />
+    </block>
+</view>

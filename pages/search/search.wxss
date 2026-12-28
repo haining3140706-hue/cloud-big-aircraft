@@ -1,0 +1,81 @@
+.search-header {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 24rpx;
+    background: #ffffff;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+.search-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 72rpx;
+    background: #F1EFE8;
+    border-radius: 36rpx;
+    padding: 0 24rpx;
+}
+.search-icon {
+    font-size: 28rpx;
+    color: #888780;
+    margin-right: 12rpx;
+}
+.search-input {
+    flex: 1;
+    font-size: 26rpx;
+}
+.search-btn {
+    margin-left: 20rpx;
+    font-size: 28rpx;
+    color: #185FA5;
+    font-weight: 500;
+}
+
+.word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 32rpx;
+}
+.word-chip {
+    font-size: 24rpx;
+    color: #5F5E5A;
+    background: #ffffff;
+    border: 1rpx solid rgba(0, 0, 0, 0.08);
+    border-radius: 32rpx;
+    padding: 10rpx 28rpx;
+    margin: 0 16rpx 16rpx 0;
+}
+.word-chip.hot {
+    color: #185FA5;
+    background: #E6F1FB;
+    border-color: #E6F1FB;
+}
+
+.result-list {
+    padding: 0 32rpx;
+}
+.result-item {
+    padding: 24rpx;
+    margin-bottom: 20rpx;
+}
+.result-title {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #2C2C2A;
+}
+.result-snippet {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #5F5E5A;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+.result-ref {
+    margin-top: 10rpx;
+    font-size: 20rpx;
+    color: #888780;
+}
+.result-item .badge {
+    margin-top: 12rpx;
+}

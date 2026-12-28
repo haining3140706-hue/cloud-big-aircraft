@@ -1,0 +1,79 @@
+<view class="page">
+    <view wx:if="{{loading}}" class="state-box">正在加载…</view>
+    <view wx:elif="{{error}}" class="state-box">
+        <view>{{error}}</view>
+        <view class="retry-btn" bindtap="loadDetail">重新加载</view>
+    </view>
+
+    <block wx:elif="{{video}}">
+        <!-- 播放器区域 -->
+        <view class="player" bindtap="onPlayTap">
+            <image wx:if="{{video.poster_url}}" class="video-poster {{playing ? 'dimmed' : ''}}" src="{{video.poster_url}}" mode="aspectFill" />
+            <view class="video-scene" wx:else>
+                <view class="moon"></view>
+                <view class="mountain m1"></view>
+                <view class="mountain m2"></view>
+            </view>
+            <view class="video-scrim"></view>
+            <view class="video-play" wx:if="{{!playing}}">▶</view>
+            <view class="video-play playing" wx:else>❚❚</view>
+            <view class="video-duration">{{trialMode && playing ? '试看中' : video.duration}}</view>
+
+            <!-- 播放进度条 -->
+            <view class="progress-bar" wx:if="{{playing}}">
+                <view class="progress-fill" style="width: {{trialMode ? progress / 30 * 100 : progress}}%"></view>
+            </view>
+
+            <!-- 试看结束拦阻 -->
+            <view class="trial-overlay" wx:if="{{trialEnded}}" catchtap="">
+                <view class="trial-overlay-title">试看结束</view>
+                <view class="trial-overlay-sub">完整正片 {{video.duration}}，解锁后继续观看</view>
+                <view class="trial-overlay-btn" bindtap="onWatchFull">解锁观看完整版</view>
+            </view>
+        </view>
+
+        <!-- 试看提示条 -->
+        <view class="trial-strip" wx:if="{{!unlockedAll && video.access !== 'free' && !trialEnded}}">
+            <text class="trial-strip-txt">本片为{{video.accessLabel}}内容，可免费试看前 30%</text>
+            <text class="trial-strip-btn" bindtap="openPaywall">直接解锁</text>
+        </view>
+
+        <!-- 视频信息 -->
+        <view class="info-card">
+            <view class="info-title">{{video.title}}<text wx:if="{{video.episode_label}}"> · {{video.episode_label}}</text></view>
+            <view class="info-meta">
+                <text class="badge {{video.badgeClass}}">{{video.accessLabel}}</text>
+                <text class="info-category">{{video.category}}</text>
+            </view>
+            <view class="info-summary">{{video.summary}}</view>
+        </view>
+
+        <!-- 相关推荐 -->
+        <view class="section-head" wx:if="{{related.length > 0}}">
+            <view class="bar"></view>
+            <view class="title">相关推荐</view>
+        </view>
+        <view class="related-list">
+            <view class="related-item card" wx:for="{{related}}" wx:key="id" bindtap="goVideo" data-id="{{item.id}}">
+                <view class="related-thumb">
+                    <image wx:if="{{item.poster_url}}" class="video-poster" src="{{item.poster_url}}" mode="aspectFill" lazy-load />
+                    <view class="related-play">▶</view>
+                    <view class="related-duration">{{item.duration}}</view>
+                </view>
+                <view class="related-info">
+                    <view class="related-title">{{item.title}}</view>
+                    <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                </view>
+            </view>
+        </view>
+
+        <paywall
+            visible="{{paywallVisible}}"
+            title="解锁本片"
+            target-label="《{{video.title}}》{{video.episode_label}}"
+            price-text="¥3.00"
+            bind:close="closePaywall"
+            bind:unlocked="onUnlocked"
+        />
+    </block>
+</view>

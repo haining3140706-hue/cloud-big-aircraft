@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "阅读",
+  "usingComponents": {
+    "paywall": "/components/paywall/paywall"
+  }
+}

@@ -1,0 +1,103 @@
+<view class="page">
+    <!-- 搜索栏 -->
+    <view class="search-header">
+        <view class="search-input-wrap">
+            <text class="search-icon">⌕</text>
+            <input class="search-input" value="{{keyword}}" placeholder="搜索期刊 / 图书 / 视频 / 文章" confirm-type="search" focus bindinput="onInput" bindconfirm="onConfirm" />
+        </view>
+        <view class="search-btn" bindtap="onConfirm">搜索</view>
+    </view>
+
+    <!-- 搜索前：历史 + 热搜 -->
+    <block wx:if="{{!searched}}">
+        <view wx:if="{{history.length > 0}}">
+            <view class="section-head">
+                <view class="bar"></view>
+                <view class="title">搜索历史</view>
+                <view class="more" bindtap="onClearHistory">清空</view>
+            </view>
+            <view class="word-cloud">
+                <view class="word-chip" wx:for="{{history}}" wx:key="*this" data-word="{{item}}" bindtap="onHotTap">{{item}}</view>
+            </view>
+        </view>
+        <view class="section-head">
+            <view class="bar"></view>
+            <view class="title">热门搜索</view>
+        </view>
+        <view class="word-cloud">
+            <view class="word-chip hot" wx:for="{{hotWords}}" wx:key="*this" data-word="{{item}}" bindtap="onHotTap">{{item}}</view>
+        </view>
+    </block>
+
+    <!-- 搜索结果 -->
+    <block wx:elif="{{searching}}">
+        <view class="state-box">正在搜索…</view>
+    </block>
+    <block wx:else>
+        <!-- 文章结果 -->
+        <view wx:if="{{articles.length > 0}}">
+            <view class="section-head">
+                <view class="bar"></view>
+                <view class="title">文章</view>
+            </view>
+            <view class="result-list">
+                <view class="result-item card" wx:for="{{articles}}" wx:key="id">
+                    <view class="result-title">{{item.title}}</view>
+                    <view class="result-snippet">{{item.snippet}}</view>
+                    <view class="result-ref" wx:if="{{item.source_ref}}">来源：{{item.source_ref}}</view>
+                </view>
+            </view>
+        </view>
+
+        <!-- 期刊结果 -->
+        <view wx:if="{{magazines.length > 0}}">
+            <view class="section-head">
+                <view class="bar"></view>
+                <view class="title">期刊</view>
+            </view>
+            <view class="result-list">
+                <view class="result-item card" wx:for="{{magazines}}" wx:key="id" bindtap="goMagazine" data-id="{{item.id}}">
+                    <view class="result-title">{{item.issue_no}} · {{item.title}}</view>
+                    <view class="result-snippet">{{item.summary}}</view>
+                    <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                </view>
+            </view>
+        </view>
+
+        <!-- 图书结果 -->
+        <view wx:if="{{books.length > 0}}">
+            <view class="section-head">
+                <view class="bar"></view>
+                <view class="title">图书</view>
+            </view>
+            <view class="result-list">
+                <view class="result-item card" wx:for="{{books}}" wx:key="id" bindtap="goBook" data-id="{{item.id}}">
+                    <view class="result-title">{{item.title}}</view>
+                    <view class="result-snippet">{{item.summary}}</view>
+                    <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                </view>
+            </view>
+        </view>
+
+        <!-- 视频结果 -->
+        <view wx:if="{{videos.length > 0}}">
+            <view class="section-head">
+                <view class="bar"></view>
+                <view class="title">影像</view>
+            </view>
+            <view class="result-list">
+                <view class="result-item card" wx:for="{{videos}}" wx:key="id" bindtap="goVideo" data-id="{{item.id}}">
+                    <view class="result-title">{{item.title}}<text wx:if="{{item.episode_label}}"> · {{item.episode_label}}</text></view>
+                    <view class="result-snippet">{{item.summary}}</view>
+                    <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                </view>
+            </view>
+        </view>
+
+        <!-- 无结果 -->
+        <view class="state-box" wx:if="{{magazines.length === 0 && books.length === 0 && videos.length === 0 && articles.length === 0}}">
+            <view>没有找到「{{keyword}}」相关内容</view>
+            <view class="retry-btn" bindtap="goAskAi">试试问 AI 助手</view>
+        </view>
+    </block>
+</view>

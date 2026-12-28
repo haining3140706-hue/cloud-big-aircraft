@@ -1,0 +1,43 @@
+<view class="page">
+    <!-- 说明头 -->
+    <view class="press-intro">
+        <view class="press-title">《大飞机》数字期刊</view>
+        <view class="press-sub">按月更新 · 部分期次开放试读</view>
+    </view>
+
+    <!-- 年份筛选 -->
+    <scroll-view scroll-x class="year-scroll" enhanced show-scrollbar="{{false}}" wx:if="{{years.length > 1}}">
+        <view class="year-row">
+            <view class="year-chip {{activeYear === 'all' ? 'active' : ''}}" data-year="all" bindtap="switchYear">全部</view>
+            <view class="year-chip {{activeYear === item ? 'active' : ''}}" wx:for="{{years}}" wx:key="*this" data-year="{{item}}" bindtap="switchYear">{{item}}年</view>
+        </view>
+    </scroll-view>
+
+    <view wx:if="{{loading}}" class="state-box">正在加载期刊…</view>
+    <view wx:elif="{{error}}" class="state-box">
+        <view>{{error}}</view>
+        <view class="retry-btn" bindtap="loadList">重新加载</view>
+    </view>
+
+    <view wx:else class="mag-grid">
+        <block wx:for="{{magazines}}" wx:key="id">
+            <view class="mag-cell" wx:if="{{activeYear === 'all' || item.year === activeYear}}" bindtap="goMagazine" data-id="{{item.id}}">
+                <view class="mag-cover {{item.coverClass}} {{item.cover_url ? 'has-img' : ''}}">
+                    <image wx:if="{{item.cover_url}}" class="cover-img" src="{{item.cover_url}}" mode="aspectFill" lazy-load />
+                    <view class="cover-mask" wx:if="{{item.cover_url}}"></view>
+                    <view class="cover-title">大飞机</view>
+                    <view class="cover-sub">LARGE AIRCRAFT</view>
+                    <view class="cover-issue">{{item.issue_no}}</view>
+                    <view class="cover-flag" wx:if="{{item.is_new}}">新刊</view>
+                </view>
+                <view class="mag-name">{{item.summary}}</view>
+                <view class="mag-meta">
+                    <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                    <text class="mag-price" wx:if="{{item.priceText}}">{{item.priceText}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+
+    <view class="press-footer">更多过刊陆续上架中</view>
+</view>

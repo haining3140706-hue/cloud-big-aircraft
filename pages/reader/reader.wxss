@@ -1,0 +1,97 @@
+.reader-head {
+    padding: 40rpx 40rpx 24rpx;
+    background: #ffffff;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+.reader-parent {
+    font-size: 22rpx;
+    color: #185FA5;
+}
+.reader-title {
+    margin-top: 8rpx;
+    font-size: 38rpx;
+    font-weight: 600;
+    color: #2C2C2A;
+    line-height: 1.4;
+}
+.reader-meta {
+    margin-top: 16rpx;
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+}
+.reader-free-tag {
+    font-size: 20rpx;
+    color: #185FA5;
+}
+
+.reader-body {
+    padding: 36rpx 40rpx;
+    background: #ffffff;
+}
+.para {
+    font-size: 30rpx;
+    color: #2C2C2A;
+    line-height: 2.0;
+    margin-bottom: 28rpx;
+    text-align: justify;
+}
+
+/* 试读拦阻 */
+.trial-mask {
+    height: 160rpx;
+    margin-top: -160rpx;
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #F7F9FC 90%);
+}
+.trial-panel {
+    margin: 0 32rpx;
+    padding: 40rpx 32rpx;
+    text-align: center;
+}
+.trial-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #2C2C2A;
+}
+.trial-sub {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #888780;
+}
+.trial-actions {
+    margin-top: 28rpx;
+}
+.trial-btn.primary {
+    display: inline-block;
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #ffffff;
+    background: #185FA5;
+    border-radius: 40rpx;
+    padding: 18rpx 64rpx;
+}
+.trial-note {
+    margin-top: 16rpx;
+    font-size: 20rpx;
+    color: #B4B2A9;
+}
+
+/* 章节导航 */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 32rpx 40rpx 64rpx;
+}
+.nav-btn {
+    font-size: 26rpx;
+    color: #185FA5;
+    border: 1rpx solid #85B7EB;
+    border-radius: 32rpx;
+    padding: 12rpx 32rpx;
+    background: #ffffff;
+}
+.nav-btn.disabled {
+    color: #B4B2A9;
+    border-color: rgba(0, 0, 0, 0.08);
+}

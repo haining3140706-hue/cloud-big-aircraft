@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "影像详情",
+  "usingComponents": {
+    "paywall": "/components/paywall/paywall"
+  }
+}

@@ -1,0 +1,95 @@
+.books-intro {
+    padding: 32rpx 32rpx 8rpx;
+}
+.books-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #2C2C2A;
+}
+.books-sub {
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    color: #888780;
+}
+
+.book-list {
+    padding: 16rpx 32rpx 0;
+}
+.book-item {
+    display: flex;
+    padding: 24rpx;
+    margin-bottom: 24rpx;
+}
+.book-cover {
+    width: 180rpx;
+    height: 240rpx;
+    border-radius: 12rpx;
+    padding: 20rpx 16rpx;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.14);
+}
+.book-cover.has-img { padding: 0; }
+.cover-img {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+}
+.book-cover .cover-title {
+    font-size: 26rpx;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.book-cover .cover-sub {
+    margin-top: auto;
+    font-size: 18rpx;
+    opacity: 0.8;
+}
+.book-info {
+    flex: 1;
+    margin-left: 24rpx;
+    display: flex;
+    flex-direction: column;
+}
+.book-title {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #2C2C2A;
+}
+.book-sub {
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    color: #5F5E5A;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+.book-author {
+    margin-top: 6rpx;
+    font-size: 22rpx;
+    color: #888780;
+}
+.book-meta {
+    margin-top: auto;
+    padding-top: 12rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.book-price {
+    font-size: 24rpx;
+    color: #BA7517;
+    font-weight: 500;
+}
+
+.books-footer {
+    text-align: center;
+    color: #B4B2A9;
+    font-size: 22rpx;
+    padding: 32rpx 0 64rpx;
+}

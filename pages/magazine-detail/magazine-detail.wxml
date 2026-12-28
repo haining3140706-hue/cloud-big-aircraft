@@ -1,0 +1,66 @@
+<view class="page">
+    <view wx:if="{{loading}}" class="state-box">正在加载…</view>
+    <view wx:elif="{{error}}" class="state-box">
+        <view>{{error}}</view>
+        <view class="retry-btn" bindtap="loadDetail">重新加载</view>
+    </view>
+
+    <block wx:elif="{{magazine}}">
+        <!-- 期刊头部 -->
+        <view class="mag-hero">
+            <view class="mag-hero-cover {{magazine.coverClass}} {{magazine.cover_url ? 'has-img' : ''}}">
+                <image wx:if="{{magazine.cover_url}}" class="cover-img" src="{{magazine.cover_url}}" mode="aspectFill" />
+                <view class="cover-mask" wx:if="{{magazine.cover_url}}"></view>
+                <view class="cover-title">大飞机</view>
+                <view class="cover-sub">LARGE AIRCRAFT</view>
+                <view class="cover-issue">{{magazine.issue_no}}</view>
+                <view class="cover-flag" wx:if="{{magazine.is_new}}">新刊</view>
+            </view>
+            <view class="mag-hero-info">
+                <view class="mag-hero-issue">{{magazine.issue_no}}</view>
+                <view class="mag-hero-title">{{magazine.title}}</view>
+                <view class="mag-hero-summary">{{magazine.summary}}</view>
+                <view class="mag-hero-meta">
+                    <text class="badge {{magazine.badgeClass}}">{{magazine.accessLabel}}</text>
+                    <text class="mag-hero-price" wx:if="{{magazine.priceText}}">单买 {{magazine.priceText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <!-- 目录 -->
+        <view class="section-head">
+            <view class="bar"></view>
+            <view class="title">本期目录</view>
+        </view>
+        <view class="chapter-card card">
+            <view class="chapter-row" wx:for="{{chapters}}" wx:key="no" data-index="{{index}}" bindtap="onChapterTap">
+                <view class="chapter-no">{{item.no}}</view>
+                <view class="chapter-title">{{item.title}}</view>
+                <text class="badge badge-free" wx:if="{{item.state === 'open' || item.state === 'trial'}}">{{item.state === 'trial' ? '试读' : '已解锁'}}</text>
+                <text class="badge badge-member" wx:else>试读+解锁</text>
+            </view>
+        </view>
+
+        <!-- 购买拦阻提示 -->
+        <view class="paywall card" wx:if="{{!unlockedAll && magazine.access !== 'free'}}">
+            <view class="paywall-title">阅读完整内容</view>
+            <view class="paywall-sub">单期购买 {{magazine.priceText || '¥6.00'}}，或开通会员畅读全部期刊</view>
+            <view class="paywall-actions">
+                <view class="paywall-btn primary" bindtap="openPaywall">立即解锁</view>
+            </view>
+            <view class="paywall-note">演示环境 · 支付为模拟流程</view>
+        </view>
+
+        <!-- 已解锁提示 -->
+        <view class="unlocked-tip" wx:if="{{unlockedAll && magazine.access !== 'free'}}">✓ 本期已全部解锁，可完整阅读</view>
+
+        <paywall
+            visible="{{paywallVisible}}"
+            title="解锁本期期刊"
+            target-label="{{magazine.issue_no}}"
+            price-text="{{magazine.priceText || '¥6.00'}}"
+            bind:close="closePaywall"
+            bind:unlocked="onUnlocked"
+        />
+    </block>
+</view>

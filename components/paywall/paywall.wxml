@@ -1,0 +1,39 @@
+<view class="paywall-mask" wx:if="{{visible}}" bindtap="onMaskTap">
+    <view class="paywall-sheet" catchtap="">
+        <!-- 未支付态 -->
+        <block wx:if="{{!paid}}">
+            <view class="sheet-handle"></view>
+            <view class="sheet-title">{{title}}</view>
+            <view class="sheet-target">{{targetLabel}}</view>
+
+            <view class="option-list">
+                <view class="option {{selected === 'single' ? 'selected' : ''}}" wx:if="{{!memberOnly}}" data-mode="single" bindtap="onSelect">
+                    <view class="option-main">
+                        <view class="option-name">单篇购买</view>
+                        <view class="option-sub">仅解锁{{targetLabel}}</view>
+                    </view>
+                    <view class="option-price">{{priceText || '¥6.00'}}</view>
+                </view>
+                <view class="option {{selected === 'member' ? 'selected' : ''}}" data-mode="member" bindtap="onSelect">
+                    <view class="option-main">
+                        <view class="option-name">开通会员 <text class="option-reco">推荐</text></view>
+                        <view class="option-sub">畅读全部期刊 · 图书 · 影像</view>
+                    </view>
+                    <view class="option-price member">¥18.00<text class="option-unit">/月</text></view>
+                </view>
+            </view>
+
+            <view class="confirm-btn {{paying ? 'paying' : ''}}" bindtap="onConfirm">
+                {{paying ? '支付中…' : '确认支付（模拟）'}}
+            </view>
+            <view class="sheet-note">演示环境 · 不会产生真实扣费；正式上线后接入微信支付</view>
+        </block>
+
+        <!-- 支付成功态 -->
+        <view class="paid-box" wx:else>
+            <view class="paid-icon">✓</view>
+            <view class="paid-title">解锁成功</view>
+            <view class="paid-sub">内容已可完整访问</view>
+        </view>
+    </view>
+</view>

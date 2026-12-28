@@ -1,0 +1,135 @@
+<view class="page">
+    <!-- 品牌头部 -->
+    <view class="brand-header">
+        <view class="brand-logo">
+            <text class="brand-plane-txt">✈</text>
+        </view>
+        <view class="brand-text">
+            <view class="brand-name">云上大飞机</view>
+            <view class="brand-sub">上海《大飞机》杂志社官方平台</view>
+        </view>
+    </view>
+
+    <!-- 搜索 -->
+    <view class="search-wrap" bindtap="goSearch">
+        <view class="search-box">
+            <text class="search-icon">⌕</text>
+            <text class="search-placeholder">搜索期刊 / 图书 / 视频 / 文章</text>
+            <text class="search-hot">热搜：C919</text>
+        </view>
+    </view>
+
+    <!-- Banner -->
+    <view class="banner" wx:if="{{bannerMagazine}}" bindtap="goMagazine" data-id="{{bannerMagazine.id}}">
+        <image wx:if="{{bannerMagazine.cover_url}}" class="banner-img" src="{{bannerMagazine.cover_url}}" mode="aspectFill" />
+        <view class="banner-mask"></view>
+        <view class="banner-inner">
+            <view class="banner-tag">封面报道</view>
+            <view class="banner-title">{{bannerMagazine.issue_no}}</view>
+            <view class="banner-desc">{{bannerMagazine.summary}}</view>
+            <view class="banner-actions">
+                <text class="banner-btn">立即阅读</text>
+                <view class="banner-dots">
+                    <view class="dot active"></view>
+                    <view class="dot"></view>
+                    <view class="dot"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- AI 问答入口 -->
+    <view class="ai-entry card" bindtap="goAiChat">
+        <view class="ai-bar"></view>
+        <view class="ai-icon">✦</view>
+        <view class="ai-text">
+            <view class="ai-title-row">
+                <text class="ai-title">AI 航空知识问答</text>
+                <text class="badge badge-member">来源可溯</text>
+            </view>
+            <view class="ai-sub">基于授权出版内容 · 回答标明出处</view>
+        </view>
+        <view class="ai-btn">去问一问</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="state-box">正在加载内容…</view>
+    <view wx:elif="{{error}}" class="state-box">
+        <view>{{error}}</view>
+        <view class="retry-btn" bindtap="loadAll">重新加载</view>
+    </view>
+
+    <block wx:else>
+        <!-- 最新期刊 -->
+        <view class="section-head">
+            <view class="bar"></view>
+            <view class="title">最新期刊</view>
+            <view class="more" bindtap="goTab" data-url="/pages/press/press">按期检索 ›</view>
+        </view>
+        <scroll-view scroll-x class="mag-scroll" enhanced show-scrollbar="{{false}}">
+            <view class="mag-row">
+                <view class="mag-item" wx:for="{{magazines}}" wx:key="id" bindtap="goMagazine" data-id="{{item.id}}">
+                    <view class="mag-cover {{item.coverClass}} {{item.cover_url ? 'has-img' : ''}}">
+                        <image wx:if="{{item.cover_url}}" class="cover-img" src="{{item.cover_url}}" mode="aspectFill" lazy-load />
+                        <view class="cover-mask" wx:if="{{item.cover_url}}"></view>
+                        <view class="cover-title">大飞机</view>
+                        <view class="cover-sub">LARGE AIRCRAFT</view>
+                        <view class="cover-issue">{{item.issue_no}}</view>
+                        <view class="cover-flag" wx:if="{{item.is_new}}">新刊</view>
+                    </view>
+                    <view class="mag-name">{{item.summary}}</view>
+                    <view class="mag-meta">
+                        <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                        <text class="mag-price" wx:if="{{item.priceText}}">单买 {{item.priceText}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+
+        <!-- 精选图书 -->
+        <view class="section-head">
+            <view class="bar"></view>
+            <view class="title">精选图书</view>
+            <view class="more" bindtap="goTab" data-url="/pages/books/books">全部 ›</view>
+        </view>
+        <view class="book-card card">
+            <view class="book-row" wx:for="{{books}}" wx:key="id" bindtap="goBook" data-id="{{item.id}}">
+                <view class="book-cover {{item.coverClass}} {{item.cover_url ? 'has-img' : ''}}">
+                    <image wx:if="{{item.cover_url}}" class="cover-img" src="{{item.cover_url}}" mode="aspectFill" lazy-load />
+                    <view class="cover-title book-cover-title" wx:if="{{!item.cover_url}}">{{item.title}}</view>
+                </view>
+                <view class="book-info">
+                    <view class="book-title">{{item.title}}</view>
+                    <view class="book-sub">{{item.subtitle}}</view>
+                    <view class="book-badges">
+                        <text class="badge {{item.badgeClass}}">{{item.accessLabel}}</text>
+                    </view>
+                </view>
+                <view class="row-arrow">›</view>
+            </view>
+        </view>
+
+        <!-- 航空影像精选 -->
+        <view class="section-head" wx:if="{{featuredVideo}}">
+            <view class="bar"></view>
+            <view class="title">航空影像精选</view>
+            <view class="more" bindtap="goTab" data-url="/pages/videos/videos">全部 ›</view>
+        </view>
+        <view class="video-hero" wx:if="{{featuredVideo}}" bindtap="goVideo" data-id="{{featuredVideo.id}}">
+            <image wx:if="{{featuredVideo.poster_url}}" class="video-poster" src="{{featuredVideo.poster_url}}" mode="aspectFill" lazy-load />
+            <view class="video-scene" wx:else>
+                <view class="moon"></view>
+                <view class="mountain m1"></view>
+                <view class="mountain m2"></view>
+            </view>
+            <view class="video-scrim"></view>
+            <view class="video-play">▶</view>
+            <view class="video-info">
+                <view class="video-title">《{{featuredVideo.title}}》{{featuredVideo.episode_label}}</view>
+                <view class="video-sub">{{featuredVideo.summary}} · {{featuredVideo.duration}}</view>
+            </view>
+            <text class="badge badge-free video-badge">免费</text>
+        </view>
+    </block>
+
+    <view class="home-footer">上海《大飞机》杂志社有限公司</view>
+</view>

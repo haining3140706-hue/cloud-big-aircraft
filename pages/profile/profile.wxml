@@ -1,0 +1,71 @@
+<view class="page">
+    <!-- 用户信息 -->
+    <view class="user-card">
+        <view class="user-avatar">
+            <text class="user-avatar-txt">✈</text>
+        </view>
+        <view class="user-info" wx:if="{{loggedIn}}">
+            <view class="user-name">{{userName}}</view>
+            <view class="user-sub">已登录 · 欢迎使用云上大飞机</view>
+        </view>
+        <view class="user-info" wx:else>
+            <view class="user-name">未登录</view>
+            <view class="user-sub">登录后可使用 AI 问答、查看提问记录</view>
+        </view>
+        <view class="login-btn" wx:if="{{!loggedIn}}" bindtap="onLogin">
+            {{loggingIn ? '登录中…' : '微信登录'}}
+        </view>
+    </view>
+
+    <!-- 会员中心 -->
+    <view class="member-card {{isMember ? 'is-member' : ''}}">
+        <view class="member-info">
+            <view class="member-title">{{isMember ? '尊享会员' : '开通会员'}}</view>
+            <view class="member-sub">{{isMember ? '全场期刊 · 图书 · 影像畅读中' : '畅读全场期刊、图书与航空影像'}}</view>
+        </view>
+        <view class="member-badge" wx:if="{{isMember}}">已开通</view>
+        <view class="member-btn" wx:else bindtap="openMemberPaywall">¥18/月 开通</view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="menu-card card">
+        <view class="menu-row" bindtap="goAiChat">
+            <view class="menu-icon">✦</view>
+            <view class="menu-label">AI 航空知识问答</view>
+            <view class="menu-arrow">›</view>
+        </view>
+        <view class="menu-row" bindtap="onAbout">
+            <view class="menu-icon">ℹ</view>
+            <view class="menu-label">关于云上大飞机</view>
+            <view class="menu-arrow">›</view>
+        </view>
+    </view>
+
+    <!-- 提问记录 -->
+    <view wx:if="{{loggedIn}}">
+        <view class="section-head">
+            <view class="bar"></view>
+            <view class="title">我的提问记录</view>
+        </view>
+        <view wx:if="{{historyLoading}}" class="state-box">正在加载记录…</view>
+        <view wx:elif="{{history.length === 0}}" class="state-box">还没有提问记录，去问问 AI 吧</view>
+        <view wx:else class="history-list">
+            <view class="history-item card" wx:for="{{history}}" wx:key="id">
+                <view class="history-q">问：{{item.question}}</view>
+                <view class="history-a">{{item.answer}}</view>
+                <view class="history-time">{{item.created_at}}</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="profile-footer">上海《大飞机》杂志社有限公司</view>
+
+    <paywall
+        visible="{{paywallVisible}}"
+        title="开通云上大飞机会员"
+        target-label="全场内容"
+        member-only="{{true}}"
+        bind:close="closePaywall"
+        bind:unlocked="onUnlocked"
+    />
+</view>

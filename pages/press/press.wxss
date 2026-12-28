@@ -1,0 +1,126 @@
+.press-intro {
+    padding: 32rpx 32rpx 8rpx;
+}
+.press-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #2C2C2A;
+}
+.press-sub {
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    color: #888780;
+}
+
+.year-scroll {
+    white-space: nowrap;
+    margin: 20rpx 0 8rpx;
+}
+.year-row {
+    display: inline-flex;
+    padding: 0 32rpx;
+}
+.year-chip {
+    font-size: 24rpx;
+    color: #5F5E5A;
+    background: #ffffff;
+    border: 1rpx solid rgba(0, 0, 0, 0.08);
+    border-radius: 32rpx;
+    padding: 10rpx 28rpx;
+    margin-right: 16rpx;
+}
+.year-chip.active {
+    color: #ffffff;
+    background: #185FA5;
+    border-color: #185FA5;
+}
+
+.mag-grid {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 16rpx 20rpx 0;
+}
+.mag-cell {
+    width: 50%;
+    box-sizing: border-box;
+    padding: 12rpx;
+}
+.mag-cover {
+    position: relative;
+    height: 400rpx;
+    border-radius: 16rpx;
+    padding: 28rpx 24rpx;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.12);
+}
+.cover-img {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+}
+.cover-mask {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.55) 100%);
+}
+.cover-title {
+    position: relative;
+    font-size: 44rpx;
+    font-weight: 600;
+    letter-spacing: 4rpx;
+}
+.cover-sub {
+    position: relative;
+    font-size: 16rpx;
+    letter-spacing: 2rpx;
+    margin-top: 4rpx;
+}
+.cover-issue {
+    position: relative;
+    margin-top: auto;
+    font-size: 24rpx;
+    color: inherit;
+    opacity: 0.9;
+}
+.has-img .cover-title { color: #ffffff; text-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.5); }
+.has-img .cover-sub { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.5); }
+.has-img .cover-issue { color: #ffffff; text-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.6); }
+.cover-flag {
+    position: absolute;
+    top: 20rpx;
+    right: 20rpx;
+    font-size: 20rpx;
+    color: #ffffff;
+    background: #C0341D;
+    border-radius: 8rpx;
+    padding: 2rpx 12rpx;
+    z-index: 2;
+}
+.mag-name {
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    color: #2C2C2A;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mag-meta {
+    margin-top: 8rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.mag-price {
+    font-size: 22rpx;
+    color: #BA7517;
+}
+
+.press-footer {
+    text-align: center;
+    color: #B4B2A9;
+    font-size: 22rpx;
+    padding: 48rpx 0 64rpx;
+}

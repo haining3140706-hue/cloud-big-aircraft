@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "期刊详情",
+  "usingComponents": {
+    "paywall": "/components/paywall/paywall"
+  }
+}

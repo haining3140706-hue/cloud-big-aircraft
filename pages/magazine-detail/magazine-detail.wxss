@@ -1,0 +1,175 @@
+.mag-hero {
+    display: flex;
+    margin: 24rpx 32rpx;
+    padding: 28rpx;
+    background: #ffffff;
+    border: 1rpx solid rgba(0, 0, 0, 0.08);
+    border-radius: 24rpx;
+}
+.mag-hero-cover {
+    width: 240rpx;
+    height: 320rpx;
+    border-radius: 12rpx;
+    padding: 22rpx 20rpx;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.16);
+}
+.cover-img {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+}
+.cover-mask {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.5) 100%);
+}
+.has-img .cover-title,
+.has-img .cover-issue { color: #ffffff; text-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.5); }
+.has-img .cover-sub { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.5); }
+.mag-hero-cover .cover-title {
+    position: relative;
+    font-size: 34rpx;
+    font-weight: 600;
+    letter-spacing: 3rpx;
+}
+.mag-hero-cover .cover-sub {
+    position: relative;
+    font-size: 14rpx;
+    letter-spacing: 1rpx;
+    margin-top: 4rpx;
+}
+.mag-hero-cover .cover-issue {
+    position: relative;
+    margin-top: auto;
+    font-size: 20rpx;
+    opacity: 0.9;
+}
+.mag-hero-cover .cover-flag {
+    position: absolute;
+    top: 16rpx;
+    right: 16rpx;
+    font-size: 18rpx;
+    color: #ffffff;
+    background: #C0341D;
+    border-radius: 8rpx;
+    padding: 2rpx 10rpx;
+}
+.mag-hero-info {
+    flex: 1;
+    margin-left: 28rpx;
+    display: flex;
+    flex-direction: column;
+}
+.mag-hero-issue {
+    font-size: 26rpx;
+    color: #185FA5;
+    font-weight: 500;
+}
+.mag-hero-title {
+    margin-top: 8rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #2C2C2A;
+}
+.mag-hero-summary {
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    color: #5F5E5A;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+.mag-hero-meta {
+    margin-top: auto;
+    padding-top: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.mag-hero-price {
+    font-size: 26rpx;
+    color: #BA7517;
+    font-weight: 500;
+}
+
+.chapter-card {
+    margin: 0 32rpx;
+    overflow: hidden;
+}
+.chapter-row {
+    display: flex;
+    align-items: center;
+    padding: 28rpx;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+.chapter-row:last-child {
+    border-bottom: none;
+}
+.chapter-no {
+    width: 64rpx;
+    font-size: 26rpx;
+    color: #185FA5;
+    font-weight: 500;
+}
+.chapter-title {
+    flex: 1;
+    font-size: 28rpx;
+    color: #2C2C2A;
+}
+.paywall {
+    margin: 32rpx;
+    padding: 32rpx 28rpx;
+    text-align: center;
+}
+.paywall-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #2C2C2A;
+}
+.paywall-sub {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #888780;
+}
+.paywall-actions {
+    margin-top: 28rpx;
+    display: flex;
+    justify-content: center;
+}
+.paywall-btn {
+    font-size: 26rpx;
+    font-weight: 500;
+    border-radius: 36rpx;
+    padding: 16rpx 40rpx;
+    margin: 0 12rpx;
+}
+.paywall-btn.primary {
+    color: #ffffff;
+    background: #185FA5;
+}
+.paywall-btn.ghost {
+    color: #185FA5;
+    border: 1rpx solid #85B7EB;
+}
+.paywall-note {
+    margin-top: 18rpx;
+    font-size: 20rpx;
+    color: #B4B2A9;
+}
+
+.unlocked-tip {
+    margin: 32rpx;
+    padding: 24rpx;
+    text-align: center;
+    font-size: 26rpx;
+    color: #3B6D11;
+    background: #EAF3DE;
+    border-radius: 16rpx;
+}
