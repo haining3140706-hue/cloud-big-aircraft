@@ -50,6 +50,7 @@ docs/                               H5 网页版（GitHub Pages 发布目录）�
 - `docs/assets/data.js` 内嵌演示数据（期刊/图书/影像/知识库/阅读器正文，来自云数据库种子数据）
 - `docs/assets/style.css` 由小程序 WXSS 自动转换（rpx 换算为自适应单位，按路由作用域隔离）
 - `docs/assets/app.js` hash 路由与 11 个页面逻辑（`#/home`、`#/press`、`#/magazine/1`、`#/reader/magazine/1/0` 等）
+- `docs/assets/fonts/SourceHanSansSC-Regular.woff2` 思源黑体子集（与小程序同款，约 1.25MB，本地托管、`preload` + `font-display: swap`，字体栈 `SourceHanSansSC → PingFang SC → HarmonyOS Sans SC → MiSans → Noto Sans SC → Microsoft YaHei`；价格/期号/时长等数字启用等宽数字 `tnum`）
 
 ## 运行方式
 

@@ -389,15 +389,28 @@ button { border-radius: calc(12 * var(--u)); }
    云上大飞机 H5 · 外壳与覆盖样式
    设计基准：小程序 750rpx 视口 = 750 * var(--u)，--u 随视口自适应（上限 430px 手机框）
    ========================================================================== */
+/* 思源黑体子集（与小程序同款，随站点本地托管，不依赖外部 CDN；font-display: swap 避免字体未到时文字空白） */
+@font-face {
+  font-family: "SourceHanSansSC";
+  src: url("fonts/SourceHanSansSC-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --u: calc(min(100vw, 430px) / 750);
+  --font: "SourceHanSansSC", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: #E9EEF5;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", "SourceHanSansSC", sans-serif;
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 #phone {
@@ -412,9 +425,10 @@ body {
   background: #F7F9FC;
   overflow: hidden;
   color: #2C2C2A;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", "SourceHanSansSC", sans-serif;
+  font-family: var(--font);
   font-size: calc(28 * var(--u));
   line-height: 1.6;
+  font-kerning: normal;
 }
 @media (min-width: 520px) and (min-height: 780px) {
   #phone {
@@ -524,8 +538,27 @@ input::placeholder { color: #B4B2A9; }
 /* 避免 iOS 聚焦输入框时自动放大页面 */
 #phone input,
 #phone .chat-input,
-#phone .search-input { font-size: 16px; }
+#phone .search-input { font-size: 16px; font-family: var(--font); }
 .chat-input, .search-input { box-sizing: border-box; }
+button, textarea, select { font-family: var(--font); }
+
+/* ---------- 字体细节 ---------- */
+/* 数字等宽：价格、期号、时长、时间、比例数字对齐更整齐（思源黑体自带 tnum 特性，不支持时自动忽略） */
+.mag-price, .book-price, .action-price, .mag-hero-price, .book-hero-price,
+.option-price, .mag-hero-issue, .history-time, .reader-parent, .reader-head .reader-title,
+.video-duration, .related-duration, .video-sub, .banner-dots, .mag-issue,
+.mag-hero-cover .cover-issue, .cover-issue {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+/* 输入框 / 按钮里的中文用思源黑体，避免回退到系统默认控件字体 */
+.chat-input::placeholder, .search-input::placeholder { font-family: var(--font); }
+/* 标题类字重：子集仅含 Regular，600 由浏览器合成加粗；关闭字距压缩，中文标题更挺 */
+.brand-name, .press-title, .books-title, .videos-title, .banner-title, .section-head .title,
+.sheet-title, .paywall-title, .trial-overlay-title, .trial-title, .gate-title, .welcome-title,
+.reader-title, .mag-hero-title, .book-hero-title, .info-title, .unlocked-tip, .member-title {
+  letter-spacing: 0.01em;
+}
 
 /* AI 对话页：整页不滚动，消息区内部滚动，输入栏贴在底部 */
 .screen.route-ai-chat {
